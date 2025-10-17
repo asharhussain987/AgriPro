@@ -21,8 +21,9 @@ export default function HealthGuidesPage() {
                 data-ai-hint={guide.image.imageHint}
               />
             </div>
-            <CardContent className="p-4">
+            <CardContent className="p-4 space-y-1">
               <h3 className="font-semibold font-headline">{guide.title}</h3>
+              <p className="text-sm text-muted-foreground">{guide.description}</p>
             </CardContent>
           </Card>
         ))}

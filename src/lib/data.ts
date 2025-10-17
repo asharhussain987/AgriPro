@@ -53,14 +53,15 @@ export const alerts: Alert[] = [
 export type HealthGuide = {
   id: string;
   title: string;
+  description: string;
   image: ImagePlaceholder;
 };
 
 export const healthGuides: HealthGuide[] = [
-  { id: '1', title: 'First Aid for Heatstroke', image: getImage('first-aid-guide') },
-  { id: '2', title: 'Pesticide Safety Measures', image: getImage('healthy-crop') },
-  { id: '3', title: 'Safe Handling of Livestock', image: getImage('farmer-hands') },
-  { id: '4', title: 'Snake Bite Emergency Steps', image: getImage('first-aid-guide') },
+  { id: '1', title: 'First Aid for Heatstroke', description: 'Move the person to a cool place, loosen clothing, and apply cool, wet cloths. Encourage them to sip water.', image: getImage('first-aid-guide') },
+  { id: '2', title: 'Pesticide Safety Measures', description: 'Always wear protective gear like gloves and masks. Store chemicals safely away from food and children.', image: getImage('healthy-crop') },
+  { id: '3', title: 'Safe Handling of Livestock', description: 'Approach animals calmly and avoid sudden movements. Be aware of their temperament and escape routes.', image: getImage('farmer-hands') },
+  { id: '4', title: 'Snake Bite Emergency Steps', description: 'Keep the person calm and still. Call for help immediately. Do not apply a tourniquet or cut the wound.', image: getImage('first-aid-guide') },
 ];
 
 export type Question = {

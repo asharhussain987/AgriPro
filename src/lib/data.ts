@@ -183,3 +183,37 @@ export const marketplaceListings: MarketplaceListing[] = [
     timestamp: new Date(Date.now() - 1000 * 60 * 60 * 24 * 5),
   },
 ];
+
+export type CropDisease = {
+  id: string;
+  name: string;
+  description: string;
+  solution: string;
+};
+
+export const cropDiseases: CropDisease[] = [
+  {
+    id: '1',
+    name: 'Powdery Mildew',
+    description: 'Appears as white, powdery spots on the leaves and stems. It thrives in dry, warm conditions and can reduce photosynthesis, weakening the plant.',
+    solution: 'Improve air circulation around plants. Apply fungicides or use organic solutions like neem oil or a mixture of baking soda and water. Remove and destroy infected plant parts.'
+  },
+  {
+    id: '2',
+    name: 'Wheat Rust',
+    description: 'Caused by a fungus, it appears as small, reddish-brown to orange pustules on leaves and stems. Severe infections can lead to significant yield loss.',
+    solution: 'Plant rust-resistant varieties of wheat. Apply foliar fungicides as soon as symptoms appear. Rotate crops to break the disease cycle.'
+  },
+  {
+    id: '3',
+    name: 'Late Blight (Tomato/Potato)',
+    description: 'A destructive fungal disease that causes large, dark brown to black lesions on leaves and stems, often with a white moldy growth on the underside. It spreads rapidly in cool, moist weather.',
+    solution: 'Ensure good air circulation and avoid overhead watering. Apply preventative fungicides before symptoms appear, especially during high-risk weather. Remove and destroy infected plants immediately to prevent spread.'
+  },
+  {
+    id: '4',
+    name: 'Cotton Leaf Curl Virus',
+    description: 'A viral disease transmitted by whiteflies. Symptoms include upward or downward curling of leaves, vein thickening, and stunted plant growth.',
+    solution: 'Control whitefly populations with insecticides. Remove and destroy infected plants. Plant virus-resistant cotton varieties.'
+  }
+];

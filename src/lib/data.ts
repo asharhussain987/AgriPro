@@ -58,39 +58,53 @@ export type HealthGuide = {
 };
 
 export const healthGuides: HealthGuide[] = [
-  { id: '1', title: 'First Aid for Heatstroke', description: 'Move the person to a cool place, loosen clothing, and apply cool, wet cloths. Encourage them to sip water.', image: getImage('first-aid-guide') },
-  { id: '2', title: 'Pesticide Safety Measures', description: 'Always wear protective gear like gloves and masks. Store chemicals safely away from food and children.', image: getImage('healthy-crop') },
-  { id: '3', title: 'Safe Handling of Livestock', description: 'Approach animals calmly and avoid sudden movements. Be aware of their temperament and escape routes.', image: getImage('farmer-hands') },
-  { id: '4', title: 'Snake Bite Emergency Steps', description: 'Keep the person calm and still. Call for help immediately. Do not apply a tourniquet or cut the wound.', image: getImage('first-aid-guide') },
+    { 
+        id: '1', 
+        title: 'First Aid for Heatstroke', 
+        description: 'Move the person to a cool, shaded area immediately. Loosen their clothing and apply cool, wet cloths to their body, or give them a cool bath. Encourage them to sip water. Seek medical help if they vomit or lose consciousness.', 
+        image: getImage('first-aid-guide') 
+    },
+    { 
+        id: '2', 
+        title: 'Pesticide Safety Measures', 
+        description: 'Always wear protective clothing, including gloves, masks, and goggles, when handling pesticides. Store chemicals in their original containers, away from food, and out of reach of children and animals. Follow a "read the label first" policy before any application.', 
+        image: getImage('healthy-crop') 
+    },
+    { 
+        id: '3', 
+        title: 'Safe Handling of Livestock', 
+        description: 'Approach animals calmly and avoid making sudden movements or loud noises. Be aware of an animal\'s temperament and always have a clear escape route when working in enclosed spaces. Use proper handling facilities to minimize stress on the animals and ensure your safety.', 
+        image: getImage('farmer-hands') 
+    },
+    { 
+        id: '4', 
+        title: 'Snake Bite Emergency Steps', 
+        description: 'Keep the person calm and as still as possible to slow the spread of venom. Call for emergency medical help immediately. Do not apply a tourniquet, cut the wound, or attempt to suck out the venom. Keep the bite area below the level of the heart.', 
+        image: getImage('first-aid-guide') 
+    },
 ];
 
 export type Question = {
   id: string;
-  user: { name: string; avatar: string };
+  user: { email: string; };
   title: string;
   text: string;
-  answers: number;
-  likes: number;
   timestamp: Date;
 };
 
 export const questions: Question[] = [
   {
     id: '1',
-    user: { name: 'Ali Khan', avatar: 'https://i.pravatar.cc/150?u=a042581f4e29026704d' },
+    user: { email: 'ali.k@example.com' },
     title: 'What to do after a snake bite?',
     text: 'My brother was bitten by a snake in the fields. What is the immediate first aid we should provide?',
-    answers: 5,
-    likes: 12,
     timestamp: new Date(Date.now() - 1000 * 60 * 60 * 5),
   },
   {
     id: '2',
-    user: { name: 'Fatima Bibi', avatar: 'https://i.pravatar.cc/150?u=a042581f4e29026704e' },
+    user: { email: 'fatima.b@example.com' },
     title: 'Best fertilizer for wheat crop?',
     text: 'I am looking for recommendations for the best fertilizer to use for my wheat crop this season. Any advice is welcome.',
-    answers: 8,
-    likes: 25,
     timestamp: new Date(Date.now() - 1000 * 60 * 60 * 24 * 2),
   },
 ];

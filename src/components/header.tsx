@@ -36,7 +36,7 @@ export function Header() {
     <header className="sticky top-0 z-30 flex h-14 items-center gap-4 border-b bg-background/80 backdrop-blur-sm px-4 md:px-6">
       <SidebarTrigger className="md:hidden" />
       <div className="flex-1">
-        <h1 className="text-lg font-semibold md:text-xl font-headline text-primary">AgriConnect</h1>
+        <h1 className="text-lg font-semibold md:text-xl font-headline text-primary">AgriPro</h1>
       </div>
       <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label="Toggle theme">
         {isDarkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}

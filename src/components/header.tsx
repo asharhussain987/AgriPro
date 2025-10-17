@@ -2,11 +2,18 @@
 
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
-import { Sun, Moon } from "lucide-react";
-import { useState, useEffect } from "react";
+import { Sun, Moon, Edit } from "lucide-react";
+import { useState, useEffect, useContext } from "react";
+import { UserContext } from "@/context/user-context";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose, DialogTrigger } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "./ui/label";
 
 export function Header() {
   const [isDarkMode, setIsDarkMode] = useState(false);
+  const { email, setEmail } = useContext(UserContext);
+  const [newEmail, setNewEmail] = useState(email);
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
 
   useEffect(() => {
     const isDark = document.documentElement.classList.contains('dark');
@@ -26,8 +33,17 @@ export function Header() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    setNewEmail(email);
+  }, [email]);
+
   const toggleTheme = () => {
     document.documentElement.classList.toggle('dark');
+  };
+
+  const handleEmailChange = () => {
+    setEmail(newEmail);
+    setIsDialogOpen(false);
   };
 
   return (
@@ -39,9 +55,43 @@ export function Header() {
       <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label="Toggle theme">
         {isDarkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
       </Button>
-      <div className="flex items-center gap-2">
-        <span className="text-sm text-muted-foreground hidden sm:inline-block">ali.khan@example.com</span>
-      </div>
+
+      <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+        <DialogTrigger asChild>
+           <Button variant="ghost" className="hidden sm:inline-flex gap-2 items-center">
+            <span className="text-sm text-muted-foreground">{email}</span>
+            <Edit className="h-3 w-3 text-muted-foreground" />
+          </Button>
+        </DialogTrigger>
+         <DialogContent className="sm:max-w-[425px]">
+            <DialogHeader>
+              <DialogTitle>Change Email</DialogTitle>
+              <DialogDescription>
+                Update the email address used across the app.
+              </DialogDescription>
+            </DialogHeader>
+            <div className="grid gap-4 py-4">
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="email" className="text-right">
+                  Email
+                </Label>
+                <Input
+                  id="email"
+                  value={newEmail}
+                  onChange={(e) => setNewEmail(e.target.value)}
+                  className="col-span-3"
+                  placeholder="your.email@example.com"
+                />
+              </div>
+            </div>
+            <DialogFooter>
+              <DialogClose asChild>
+                <Button variant="outline">Cancel</Button>
+              </DialogClose>
+              <Button onClick={handleEmailChange}>Save</Button>
+            </DialogFooter>
+          </DialogContent>
+      </Dialog>
     </header>
   );
 }

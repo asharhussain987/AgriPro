@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useContext } from "react";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { questions as initialQuestions, type Question } from "@/lib/data";
 import { formatDistanceToNow } from "date-fns";
@@ -11,18 +11,20 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { PlusCircle } from "lucide-react";
+import { UserContext } from "@/context/user-context";
 
 export default function QnAPage() {
   const [questions, setQuestions] = useState<Question[]>(initialQuestions);
   const [newQuestionTitle, setNewQuestionTitle] = useState("");
   const [newQuestionText, setNewQuestionText] = useState("");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const { email } = useContext(UserContext);
 
   const handleAskQuestion = () => {
     if (newQuestionTitle.trim() && newQuestionText.trim()) {
       const newQuestion: Question = {
         id: (questions.length + 1).toString(),
-        user: { email: 'ali.khan@example.com' },
+        user: { email: email },
         title: newQuestionTitle,
         text: newQuestionText,
         timestamp: new Date(),

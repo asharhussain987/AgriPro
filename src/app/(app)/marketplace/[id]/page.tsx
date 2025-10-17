@@ -6,6 +6,7 @@ import { Calendar, MapPin, Scale, User } from 'lucide-react';
 import { format } from 'date-fns';
 import { TranslateSection } from './components/translate-section';
 import { notFound } from 'next/navigation';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 export default function MarketplaceDetailPage({ params }: { params: { id: string } }) {
   const listing = marketplaceListings.find((item) => item.id === params.id);
@@ -84,15 +85,4 @@ export default function MarketplaceDetailPage({ params }: { params: { id: string
       </div>
     </div>
   );
-}
-
-// Dummy Avatar components until they are properly imported
-function Avatar({children, className}: {children: React.ReactNode, className?: string}) {
-    return <div className={`relative flex h-10 w-10 shrink-0 overflow-hidden rounded-full ${className}`}>{children}</div>
-}
-function AvatarImage({src}: {src: string}) {
-    return <img src={src} className="aspect-square h-full w-full" />
-}
-function AvatarFallback({children}: {children: React.ReactNode}) {
-    return <span className="flex h-full w-full items-center justify-center rounded-full bg-muted">{children}</span>
 }

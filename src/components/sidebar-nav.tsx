@@ -6,10 +6,8 @@ import {
   SidebarHeader,
   SidebarMenu,
   SidebarMenuItem,
-  SidebarFooter,
   SidebarContent,
 } from '@/components/ui/sidebar';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
   LayoutGrid,
   Bell,
@@ -18,10 +16,7 @@ import {
   Bug,
   LineChart,
   Store,
-  Settings,
-  LogOut,
 } from 'lucide-react';
-import { Separator } from './ui/separator';
 import { cn } from '@/lib/utils';
 import { buttonVariants } from './ui/button';
 
@@ -41,16 +36,7 @@ export function SidebarNav() {
   return (
     <>
       <SidebarHeader>
-        <div className="flex items-center gap-3">
-            <Avatar>
-              <AvatarImage src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="User" />
-              <AvatarFallback>AK</AvatarFallback>
-            </Avatar>
-            <div className="flex flex-col">
-              <span className="text-sm font-semibold text-sidebar-foreground">Ali Khan</span>
-              <span className="text-xs text-sidebar-foreground/70">Quetta</span>
-            </div>
-        </div>
+          <h1 className="text-xl font-semibold font-headline text-sidebar-primary px-2">AgriPro</h1>
       </SidebarHeader>
 
       <SidebarContent className="p-2">
@@ -62,7 +48,7 @@ export function SidebarNav() {
                 className={cn(
                     buttonVariants({ variant: 'default', size: 'default' }),
                     "w-full justify-start",
-                    (pathname.startsWith(item.href) && (item.href === '/dashboard' ? pathname === item.href : true)) 
+                    (pathname === item.href)
                     ? 'bg-sidebar-accent text-sidebar-accent-foreground' 
                     : 'bg-transparent text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground'
                 )}
@@ -74,30 +60,6 @@ export function SidebarNav() {
           ))}
         </SidebarMenu>
       </SidebarContent>
-
-      <SidebarFooter className="p-2">
-          <Separator className="my-2" />
-          <SidebarMenu>
-              <SidebarMenuItem>
-                 <button className={cn(
-                    buttonVariants({ variant: 'default', size: 'default' }),
-                    "w-full justify-start bg-transparent text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-                    )}>
-                      <Settings className="mr-2 h-4 w-4" />
-                      <span>Settings</span>
-                  </button>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                   <button className={cn(
-                    buttonVariants({ variant: 'default', size: 'default' }),
-                    "w-full justify-start bg-transparent text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-                    )}>
-                      <LogOut className="mr-2 h-4 w-4" />
-                      <span>Logout</span>
-                  </button>
-              </SidebarMenuItem>
-          </SidebarMenu>
-      </SidebarFooter>
     </>
   );
 }

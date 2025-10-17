@@ -15,12 +15,26 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { UploadCloud, Loader2, Leaf, AlertCircle } from 'lucide-react';
 import Image from 'next/image';
 import { useToast } from '@/hooks/use-toast';
-import { diagnosePlant, DiagnosePlantOutput } from '@/ai/flows/diagnose-plant-flow';
+
+// Static analysis result for demonstration
+const staticAnalysisResult = {
+  identification: {
+    isPlant: true,
+    commonName: 'Tomato Plant',
+    latinName: 'Solanum lycopersicum',
+  },
+  diagnosis: {
+    isHealthy: false,
+    diagnosis: 'Detected signs of Late Blight. Consider applying a fungicide and ensuring proper air circulation around the plants.',
+  },
+};
+
+type AnalysisOutput = typeof staticAnalysisResult;
 
 export default function CropDiseasePage() {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [analysisResult, setAnalysisResult] = useState<DiagnosePlantOutput | null>(null);
+  const [analysisResult, setAnalysisResult] = useState<AnalysisOutput | null>(null);
   const [error, setError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
@@ -60,22 +74,11 @@ export default function CropDiseasePage() {
     setAnalysisResult(null);
     setError(null);
     
-    try {
-      const result = await diagnosePlant({ 
-        photoDataUri: imagePreview,
-        description: "A plant leaf with potential disease symptoms."
-      });
-      if (result) {
-        setAnalysisResult(result);
-      } else {
-        setError('Analysis failed. The model could not process the image.');
-      }
-    } catch(e: any) {
-      console.error(e);
-      setError(`An error occurred: ${e.message || 'Please try again.'}`);
-    } finally {
+    // Simulate API call
+    setTimeout(() => {
+      setAnalysisResult(staticAnalysisResult);
       setIsLoading(false);
-    }
+    }, 1500);
   };
 
   const handleRemoveImage = () => {

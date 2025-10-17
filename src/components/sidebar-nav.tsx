@@ -56,10 +56,12 @@ export function SidebarNav() {
         <SidebarMenu>
           {navItems.map((item) => (
             <SidebarMenuItem key={item.href}>
-              <Link href={item.href} legacyBehavior passHref>
-                <SidebarMenuButton as="a" isActive={pathname.startsWith(item.href) && (item.href === '/dashboard' ? pathname === item.href : true)} tooltip={item.label}>
-                    <item.icon />
-                    <span>{item.label}</span>
+              <Link href={item.href} passHref>
+                <SidebarMenuButton asChild isActive={pathname.startsWith(item.href) && (item.href === '/dashboard' ? pathname === item.href : true)} tooltip={item.label}>
+                    <a>
+                        <item.icon />
+                        <span>{item.label}</span>
+                    </a>
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>

@@ -15,12 +15,12 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { UploadCloud, Loader2, Leaf, AlertCircle } from 'lucide-react';
 import Image from 'next/image';
 import { useToast } from '@/hooks/use-toast';
+import { diagnosePlant, DiagnosePlantOutput } from '@/ai/flows/diagnose-plant-flow';
 
 export default function CropDiseasePage() {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
-  const [imageFile, setImageFile] = useState<File | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const [analysisResult, setAnalysisResult] = useState<any | null>(null);
+  const [analysisResult, setAnalysisResult] = useState<DiagnosePlantOutput | null>(null);
   const [error, setError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
@@ -36,7 +36,6 @@ export default function CropDiseasePage() {
         });
         return;
       }
-      setImageFile(file);
       const reader = new FileReader();
       reader.onloadend = () => {
         setImagePreview(reader.result as string);
@@ -48,7 +47,7 @@ export default function CropDiseasePage() {
   };
 
   const handleAnalyzeClick = async () => {
-    if (!imageFile) {
+    if (!imagePreview) {
       toast({
         variant: 'destructive',
         title: 'No image selected',
@@ -61,29 +60,28 @@ export default function CropDiseasePage() {
     setAnalysisResult(null);
     setError(null);
     
-    // Simulate AI analysis
-    await new Promise(resolve => setTimeout(resolve, 2000));
-
-    // Placeholder result
-    setAnalysisResult({
-        identification: {
-            isPlant: true,
-            commonName: "Tomato",
-            latinName: "Solanum lycopersicum"
-        },
-        diagnosis: {
-            isHealthy: false,
-            diagnosis: "Early blight detected. Caused by the fungus Alternaria solani. Characterized by small, brown lesions on lower leaves."
-        }
-    });
-
-    setIsLoading(false);
+    try {
+      const result = await diagnosePlant({ 
+        photoDataUri: imagePreview,
+        description: "A plant leaf with potential disease symptoms."
+      });
+      if (result) {
+        setAnalysisResult(result);
+      } else {
+        setError('Analysis failed. The model could not process the image.');
+      }
+    } catch(e: any) {
+      console.error(e);
+      setError(`An error occurred: ${e.message || 'Please try again.'}`);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const handleRemoveImage = () => {
     setImagePreview(null);
-    setImageFile(null);
     setAnalysisResult(null);
+    setError(null);
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
     }

@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "wheat-field",
+      "description": "A vibrant wheat field under a blue sky.",
+      "imageUrl": "https://picsum.photos/seed/wheat/800/600",
+      "imageHint": "wheat field"
+    },
+    {
+      "id": "farmer-hands",
+      "description": "Close up of farmer's hands holding fresh soil.",
+      "imageUrl": "https://picsum.photos/seed/soil/600/400",
+      "imageHint": "farmer hands"
+    },
+    {
+      "id": "tractor-plowing",
+      "description": "A modern tractor plowing a field at sunset.",
+      "imageUrl": "https://picsum.photos/seed/tractor/800/600",
+      "imageHint": "tractor field"
+    },
+    {
+      "id": "vegetable-market",
+      "description": "A colorful stall at a local vegetable market.",
+      "imageUrl": "https://picsum.photos/seed/market/600/400",
+      "imageHint": "vegetable market"
+    },
+    {
+      "id": "healthy-crop",
+      "description": "A healthy green crop leaf with water droplets.",
+      "imageUrl": "https://picsum.photos/seed/crop/600/400",
+      "imageHint": "healthy crop"
+    },
+    {
+      "id": "sick-crop",
+      "description": "A crop leaf showing signs of disease.",
+      "imageUrl": "https://picsum.photos/seed/sickcrop/600/400",
+      "imageHint": "plant disease"
+    },
+    {
+      "id": "first-aid-guide",
+      "description": "A basic first aid kit.",
+      "imageUrl": "https://picsum.photos/seed/firstaid/600/400",
+      "imageHint": "first aid"
+    },
+    {
+      "id": "water-testing",
+      "description": "Someone testing a water sample.",
+      "imageUrl": "https://picsum.photos/seed/watertest/600/400",
+      "imageHint": "water testing"
+    }
+  ]
 }

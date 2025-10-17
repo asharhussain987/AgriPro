@@ -1,17 +1,18 @@
+
 "use client";
 
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
 import { Sun, Moon, Edit } from "lucide-react";
 import { useState, useEffect, useContext } from "react";
-import { UserContext } from "@/context/user-context";
+import { AppContext } from "@/context/user-context";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "./ui/label";
 
 export function Header() {
   const [isDarkMode, setIsDarkMode] = useState(false);
-  const { email, setEmail } = useContext(UserContext);
+  const { email, setEmail } = useContext(AppContext);
   const [newEmail, setNewEmail] = useState(email);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 

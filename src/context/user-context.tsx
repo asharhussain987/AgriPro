@@ -2,23 +2,29 @@
 "use client";
 
 import { createContext, useState, ReactNode, Dispatch, SetStateAction } from 'react';
+import { questions as initialQuestions, type Question } from '@/lib/data';
 
-type UserContextType = {
+type AppContextType = {
   email: string;
   setEmail: Dispatch<SetStateAction<string>>;
+  questions: Question[];
+  setQuestions: Dispatch<SetStateAction<Question[]>>;
 };
 
-export const UserContext = createContext<UserContextType>({
+export const AppContext = createContext<AppContextType>({
   email: 'ali.khan@example.com',
   setEmail: () => {},
+  questions: initialQuestions,
+  setQuestions: () => {},
 });
 
-export const UserProvider = ({ children }: { children: ReactNode }) => {
+export const AppProvider = ({ children }: { children: ReactNode }) => {
   const [email, setEmail] = useState('ali.khan@example.com');
+  const [questions, setQuestions] = useState<Question[]>(initialQuestions);
 
   return (
-    <UserContext.Provider value={{ email, setEmail }}>
+    <AppContext.Provider value={{ email, setEmail, questions, setQuestions }}>
       {children}
-    </UserContext.Provider>
+    </AppContext.Provider>
   );
 };

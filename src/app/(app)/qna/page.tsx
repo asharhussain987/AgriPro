@@ -3,7 +3,7 @@
 
 import { useState, useContext } from "react";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
-import { questions as initialQuestions, type Question } from "@/lib/data";
+import { type Question } from "@/lib/data";
 import { formatDistanceToNow } from "date-fns";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogTrigger, DialogClose } from "@/components/ui/dialog";
@@ -11,14 +11,13 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { PlusCircle } from "lucide-react";
-import { UserContext } from "@/context/user-context";
+import { AppContext } from "@/context/user-context";
 
 export default function QnAPage() {
-  const [questions, setQuestions] = useState<Question[]>(initialQuestions);
+  const { questions, setQuestions, email } = useContext(AppContext);
   const [newQuestionTitle, setNewQuestionTitle] = useState("");
   const [newQuestionText, setNewQuestionText] = useState("");
   const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const { email } = useContext(UserContext);
 
   const handleAskQuestion = () => {
     if (newQuestionTitle.trim() && newQuestionText.trim()) {
@@ -57,6 +56,7 @@ export default function QnAPage() {
                 Your question will be visible to the community.
               </DialogDescription>
             </DialogHeader>
+.
             <div className="grid gap-4 py-4">
               <div className="grid grid-cols-4 items-center gap-4">
                 <Label htmlFor="title" className="text-right">

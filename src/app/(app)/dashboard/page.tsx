@@ -28,7 +28,7 @@ export default function DashboardPage() {
                      <feature.icon className="w-6 h-6" />
                   </div>
                   <div>
-                    <CardTitle className="font-headline">{feature.title}</CardTitle>
+                    <div className="font-headline text-2xl font-semibold leading-none tracking-tight">{feature.title}</div>
                     <CardDescription>{feature.description}</CardDescription>
                   </div>
                 </div>
